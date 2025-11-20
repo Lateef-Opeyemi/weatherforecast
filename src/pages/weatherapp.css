@@ -530,26 +530,74 @@ html.dark .modal-content {
 }
 
 /* responsive */
-@media (max-width: 980px) {
-  .sidebar {
+/* mobile */
+@media (max-width: 640px) {
+  .main-panel {
+    padding: 16px;
+  }
+
+  .right-col {
     width: 100%;
-    border-right: none;
-    border-bottom: 1px solid rgba(11, 18, 32, 0.04);
+    flex: none; 
+  }
+
+  .map-wrap {
+    height: 200px; 
+  }
+
+  .two-columns {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .weather-app {
+    flex-direction: column;
+    min-height: auto; 
+  }
+
+  .sidebar {
     position: sticky;
     top: 0;
     z-index: 20;
   }
 
-  .two-columns {
-    flex-direction: column;
+  .main-panel, .right-col {
+    overflow: visible; 
+  }
+}
+
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .sidebar {
+    width: 260px;
+    padding: 20px;
   }
 
   .right-col {
-    width: 100%;
+    width: 300px;
   }
 
-  .map-wrap {
-    height: 180px;
+  .temp {
+    font-size: 2.4rem;
+  }
+
+  .chart-main {
+    height: 200px;
+  }
+}
+
+/* Desktop*/
+@media (min-width: 1025px) {
+  .sidebar {
+    width: 300px;
+  }
+
+  .temp {
+    font-size: 2.8rem;
+  }
+
+  .chart-main {
+    height: 220px;
   }
 }
 
@@ -566,14 +614,9 @@ html.dark .modal-content {
   .sidebar { width: 300px; }
   .temp { font-size: 2.8rem; }
   .chart-main { height: 220px; }
-}
-
-/* @media (min-width: 640px) {
-  .sidebar { width: 200px; }
-  .right-col{width: auto;}
-  .temp { font-size: 2rem; }
-  .chart-main { height: 150px; }
 } */
+
+
 
 html, body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
 * { -webkit-tap-highlight-color: transparent; }

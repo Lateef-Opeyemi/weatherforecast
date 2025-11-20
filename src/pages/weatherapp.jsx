@@ -12,7 +12,7 @@ import { format } from "date-fns";
 import { useSpring, animated } from "react-spring";
 import html2canvas from "html2canvas";
 import "./weatherapp.css";
-const RAPIDAPI_KEY = "";
+
 const RAPIDAPI_HOST = "weatherapi-com.p.rapidapi.com";
 
 async function rapidApiFetch(path, params = {}) {
@@ -22,7 +22,7 @@ async function rapidApiFetch(path, params = {}) {
   const res = await fetch(fullUrl, {
     method: "GET",
     headers: {
-      "x-rapidapi-key": "",
+      "x-rapidapi-key": import.meta.env.VITE_WEATHER_KEY,
       "x-rapidapi-host":"weatherapi-com.p.rapidapi.com",
     },
 
@@ -47,7 +47,7 @@ function uvColor(uv) {
   if (uv <= 2) return "#16a34a";
   if (uv <= 5) return "#f59e0b";
   if (uv <= 7) return "#f97316";
-  if (uv <= 10) return "#ef4444";
+  if (uv <= 10) return "#ef4444"; 
   return "#7c2d12";
 }
 
